@@ -1,0 +1,44 @@
+{% extends 'rogue_base.html.jinja2' %}
+{% from 'rogue_macros.html.jinja2' import rogue_char, rogue_empty, rogue_record, rogue_section_title %}
+{% block title %}战绩总览{% endblock %}
+{% block hero %}
+{% autoescape true %}
+<section class="rogue-hero">
+  <h1>{{ theme[0] }}</h1>
+  <p>集成战略 · 个人战绩总览</p>
+  <span class="rogue-edition" aria-hidden="true">{{ theme[1] }}</span>
+</section>
+<section class="rogue-summary" aria-label="最高成绩">
+  <div class="rogue-metric rogue-metric-primary"><span>最高得分</span><strong>{{ '{:,}'.format(history.score) }}</strong></div>
+  <div class="rogue-metric"><span>最高难度</span><strong>{{ history.modeGrade }}</strong><small>{{ history.mode }}</small></div>
+  <div class="rogue-metric"><span>肉鸽等级</span><strong>{{ history.bpLevel }}</strong><small>LEVEL</small></div>
+</section>
+{% endautoescape %}
+{% endblock %}
+{% block content %}
+{% autoescape true %}
+<section class="rogue-section">
+  {{ rogue_section_title('收藏战绩', 'FAVORITES', history.favourRecords | length) }}
+  <div class="rogue-record-grid">
+    {% for record in history.favourRecords %}
+      {{ rogue_record(record, loop.index, topic, true) }}
+    {% else %}{{ rogue_empty('NULL') }}{% endfor %}
+  </div>
+</section>
+<section class="rogue-section">
+  {{ rogue_section_title('最近战绩', 'RECENT', history.records | length) }}
+  <div class="rogue-record-grid">
+    {% for record in history.records %}
+      {{ rogue_record(record, loop.index, topic) }}
+    {% else %}{{ rogue_empty('NULL') }}{% endfor %}
+  </div>
+</section>
+<section class="rogue-section">
+  {{ rogue_section_title('常用干员', 'OPERATORS') }}
+  <div class="rogue-operator-grid">
+    {% for char in history.chars %}{{ rogue_char(char) }}
+    {% else %}{{ rogue_empty('NULL') }}{% endfor %}
+  </div>
+</section>
+{% endautoescape %}
+{% endblock %}

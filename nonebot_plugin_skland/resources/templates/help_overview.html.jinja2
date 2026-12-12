@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }} · {{ brand }}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 900px;
+      background: #f1f4f6;
+      color: #1c2530;
+      font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      background-color: #f1f4f6;
+      background-image: repeating-linear-gradient(135deg,
+          rgba(120, 145, 168, .05) 0 1px, transparent 1px 22px);
+      padding-bottom: 16px;
+    }
+
+    /* ================= 页头 ================= */
+    .head {
+      position: relative;
+      background: #1b2026;
+      padding: 22px 26px 18px;
+      overflow: hidden;
+    }
+
+    .head::after {
+      content: "";
+      position: absolute;
+      right: 26px;
+      top: 22px;
+      bottom: 18px;
+      width: 190px;
+      background: repeating-linear-gradient(115deg,
+          rgba(255, 255, 255, .045) 0 1px, transparent 1px 9px);
+      pointer-events: none;
+    }
+
+    .head-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      color: #8aa3bb;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: #2bb3e0;
+    }
+
+    .title {
+      margin-top: 9px;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #93a6b9;
+      letter-spacing: .3px;
+    }
+
+    .head-right {
+      position: relative;
+      z-index: 1;
+      text-align: right;
+      padding-right: 2px;
+    }
+
+    .head-right .app {
+      font-size: 11px;
+      color: #8aa3bb;
+      letter-spacing: 1.4px;
+    }
+
+    .head-right .ver {
+      font-size: 10px;
+      color: #5d7386;
+      letter-spacing: 1.2px;
+      margin-top: 2px;
+    }
+
+    .head-right .num {
+      margin-top: 6px;
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .head-right .num-label {
+      font-size: 10px;
+      color: #8aa3bb;
+      letter-spacing: 1.6px;
+      margin-top: 3px;
+    }
+
+    .head-bar {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      display: flex;
+      height: 3px;
+      width: 100%;
+    }
+
+    .head-bar i {
+      display: block;
+      height: 100%;
+    }
+
+    .head-bar .b1 {
+      width: 46%;
+      background: #2bb3e0;
+    }
+
+    .head-bar .b2 {
+      width: 14%;
+      background: #6ec6e8;
+    }
+
+    .head-bar .b3 {
+      width: 40%;
+      background: #e8c33d;
+    }
+
+    /* ================= 阅读指引 ================= */
+    .guide {
+      position: relative;
+      display: flex;
+      gap: 14px;
+      background: #e7ecf1;
+      border-left: 3px solid #8aa3bb;
+      padding: 12px 18px;
+    }
+
+    .guide .g-label {
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 700;
+      color: #40566c;
+      letter-spacing: 1px;
+    }
+
+    .guide .g-body {
+      font-size: 12.5px;
+      color: #55697d;
+      line-height: 1.75;
+    }
+
+    /* ================= 区块 ================= */
+    .body {
+      padding: 14px 20px 0;
+    }
+
+    .blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .block {
+      background: #fff;
+      border: 1px solid #dfe6ec;
+    }
+
+    .block.full {
+      grid-column: 1 / -1;
+    }
+
+    .block.col2 {
+      grid-column: 2;
+    }
+
+    .block-head {
+      background: #2b3138;
+      padding: 9px 18px 11px;
+    }
+
+    .block-head .bk {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #8fa2b4;
+    }
+
+    .block-head .bt {
+      margin-top: 2px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .5px;
+    }
+
+    .block-body {
+      padding: 4px 0;
+    }
+
+    .full .block-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0;
+    }
+
+    .item {
+      padding: 13px 18px 14px;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      gap: 12px;
+    }
+
+    .full .item:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .no {
+      flex: 0 0 auto;
+      width: 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #b3c1cd;
+      letter-spacing: .5px;
+      padding-top: 2px;
+    }
+
+    .main {
+      min-width: 0;
+    }
+
+    .it {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #17212b;
+      letter-spacing: .3px;
+    }
+
+    .id {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #6c8093;
+      line-height: 1.6;
+    }
+
+    .cmd {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cmd::before {
+      content: "";
+      width: 2px;
+      height: 13px;
+      background: #2bb3e0;
+    }
+
+    .block.ef .cmd::before {
+      background: #e8c33d;
+    }
+
+    .block.neutral .cmd::before {
+      background: #8aa3bb;
+    }
+
+    .cmd .lab {
+      font-size: 11px;
+      color: #93a6b9;
+      letter-spacing: 1px;
+    }
+
+    .cmd code {
+      font-family: "Consolas", "Menlo", monospace;
+      font-size: 12px;
+      color: #2d3d4d;
+      background: #f2f5f8;
+      border: 1px solid #e3eaf1;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* ================= 页脚 ================= */
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 20px 0;
+      padding-top: 10px;
+      border-top: 1px solid #dbe3ea;
+      font-size: 11px;
+      color: #8b9aa8;
+    }
+
+    .foot .fl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .foot .fl b {
+      color: #5d7386;
+      font-weight: 700;
+    }
+
+    .foot .fr {
+      letter-spacing: .6px;
+      color: #a3b1bd;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- 页头 -->
+    <div class="head">
+      <div class="head-top">
+        <div>
+          <div class="kicker">{{ kicker }}</div>
+          <div class="title">{{ title }}</div>
+          <div class="subtitle">{{ subtitle }}</div>
+        </div>
+        <div class="head-right">
+          <div class="app">{{ brand }}</div>
+          <div class="ver">{{ version }}</div>
+          <div class="num">{{ total }}</div>
+          <div class="num-label">可见功能</div>
+        </div>
+      </div>
+      <div class="head-bar"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    </div>
+
+    <!-- 阅读指引 -->
+    <div class="guide">
+      <div class="g-label">阅读指引</div>
+      <div class="g-body">
+        {% for line in guide %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor %}
+      </div>
+    </div>
+
+    <!-- 区块 -->
+    <div class="body">
+      <div class="blocks">
+        {% for block in blocks %}
+        <div class="block {{ block.accent }}{% if block.span == 'full' %} full{% endif %}{% if block.col == 2 %} col2{% endif %}">
+          <div class="block-head">
+            <div class="bk">{{ block.kicker }}</div>
+            <div class="bt">{{ block.title }}</div>
+          </div>
+          <div class="block-body">
+            {% for item in block['items'] %}
+            <div class="item">
+              <div class="no">{{ item.no }}</div>
+              <div class="main">
+                <div class="it">{{ item.title }}</div>
+                <div class="id">{{ item.desc }}</div>
+                <div class="cmd"><span class="lab">指令</span><code>{% if item.alias %}/{{ item.alias }}{% else %}{{ item.cmd }}{% endif %}</code></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="foot">
+      <div class="fl"><b>查看详情</b><span>/</span><b>帮助</b><span>森空岛 &lt;功能名称或编号&gt;</span></div>
+      <div class="fr">{{ footer.right }}</div>
+    </div>
+
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 测试与工具缓存
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# 项目运行时产物（不要把用户数据/凭证提交进仓库）
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+data/
+cache/
+logs/
+*.sqlite3
+*.db
+sign_result*.json
+shortcut.db
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地临时文件
+*.log
+tmp/
+scratch/

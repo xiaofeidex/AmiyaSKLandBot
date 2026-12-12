@@ -1,0 +1,105 @@
+{% macro rogue_section_title(title, subtitle, count=none) -%}
+{% autoescape true %}
+<div class="rogue-section-heading"><h2>{{ title }}</h2><span>{{ subtitle }}{% if count is not none %} · {{ count }}{% endif %}</span></div>
+{% endautoescape %}
+{%- endmacro %}
+
+{% macro rogue_empty(message) -%}
+{% autoescape true %}
+<p class="rogue-empty">{{ message }}</p>
+{% endautoescape %}
+{%- endmacro %}
+
+{% macro rogue_char(char) -%}
+{% autoescape true %}{{ rogue_info_char(char) }}{% endautoescape %}
+{%- endmacro %}
+
+{% macro rogue_info_char(char) %}
+{% autoescape true %}
+<article class="rogue-operator {{ 'is-upgraded' if char.upgradePhase else '' }}">
+  <div class="rogue-portrait">
+    <img class="rogue-portrait-art" src="{{ char.id | charId_to_portraitUrl }}" alt="{{ char.name }}" />
+    <div class="rogue-operator-meta">
+      <img class="rogue-profession" src="../images/profession/icon_profession_{{ char.profession | lower }}.png" alt="职业" />
+      <img class="rogue-rarity" src="../images/rarity/rarity_yellow_{{ char.rarity }}.png" alt="稀有度 {{ char.rarity + 1 }}" />
+    </div>
+    <div class="rogue-operator-status">
+      <img class="rogue-elite" src="../images/ark_card/elite/elite_{{ char.evolvePhase }}.png" alt="精英 {{ char.evolvePhase }}" />
+      <span>Lv.{{ char.level }}</span>
+    </div>
+  </div>
+  <h3>{{ char.name }}</h3>
+  {% if char.type == 'THIRD' or char.isCandle or char.upgradePhase %}
+  <div class="rogue-operator-marks">
+    {% if char.type == 'THIRD' %}<img src="../images/rogue/node_upgrade_battle.png" alt="进阶标记" />{% endif %}
+    {% if char.isCandle %}<img src="../images/rogue/sprite_card_char_in_candle.png" alt="烛火标记" />{% endif %}
+    {% if char.upgradePhase %}<span>进阶 {{ char.upgradePhase }}</span>{% endif %}
+  </div>{% endif %}
+</article>
+{% endautoescape %}
+{% endmacro %}
+
+{% macro rogue_band(band, topic) %}
+{% autoescape true %}
+{% if band and band.name %}<div class="rogue-band"><img src="../images/rogue/band/{{ topic }}/{{ band.id }}.png" alt="" /><span>{{ band.name }}</span></div>
+{% else %}<span class="rogue-muted">NULL</span>{% endif %}
+{% endautoescape %}
+{% endmacro %}
+
+{% macro rogue_record(record, index, topic, favorite=false) %}
+{% autoescape true %}
+{#- 没有关卡与最终阵容的记录没有可用的过程数据，只保留序号与 NULL 占位 -#}
+{%- set no_run_data = not record.lastStage and not record.lastChars -%}
+<article class="rogue-record {{ 'rogue-record-favorite' if favorite else 'rogue-record-recent' }} {{ 'is-empty' if no_run_data else ('is-success-card' if record.success else 'is-failure-card') }}">
+  <div class="rogue-record-top">{% if no_run_data %}<span class="rogue-outcome is-missing">NULL</span>{% else %}<span class="rogue-outcome {{ 'is-success' if record.success else 'is-failure' }}">{{ '胜利' if record.success else '失败' }}<small>{{ 'CLEAR' if record.success else 'FAILED' }}</small></span>{% endif %}<span class="rogue-record-index">#{{ index }}</span></div>
+  {% if not no_run_data %}
+  <div class="rogue-record-main"><h3>{{ record.lastStage or 'NULL' }}</h3><div class="rogue-record-score"><strong>{{ '{:,}'.format(record.score) }}</strong><span>得分</span></div></div>
+  <div class="rogue-avatar-grid">{% for char in record.lastChars %}{{ rogue_char_avatar(char) }}{% else %}<span class="rogue-muted">NULL</span>{% endfor %}</div>
+  <div class="rogue-record-bottom">{{ rogue_band(record.band, topic) }}
+  {{ rogue_record_tags(record) }}</div>
+  <div class="rogue-record-foot"><span class="rogue-difficulty">{{ record.mode }} · {{ record.modeGrade }}</span><span class="rogue-record-time">{{ record.endTs | format_timestamp_str }}</span></div>
+  {% endif %}
+</article>
+{% endautoescape %}
+{% endmacro %}
+
+{% macro rogue_record_tags(record) %}
+{% autoescape true %}
+{#- 接口的 tagList 偶尔会把分队名再当成一个标签返回，与上方分队行重复时跳过它 -#}
+{%- set band_name = record.band.name if record.band else '' -%}
+{%- set tags = (record.tagList or []) | rejectattr('name', 'equalto', band_name) | list -%}
+{%- if tags %}<div class="rogue-tags">{% for tag in tags %}{{ rogue_tag(tag) }}{% endfor %}</div>{% endif %}
+{% endautoescape %}
+{% endmacro %}
+
+{% macro rogue_char_avatar(char) %}
+{% autoescape true %}
+<div class="rogue-avatar">
+  <img class="rogue-avatar-art" src="{{ char.id | charId_to_avatarUrl }}" alt="{{ char.name }}" />
+  <img class="rogue-avatar-profession" src="../images/profession/icon_profession_{{ char.profession | lower }}.png" alt="" />
+  <img class="rogue-avatar-rarity" src="../images/rarity/rarity_yellow_{{ char.rarity }}.png" alt="" />
+  {% if char.isCandle %}<img class="rogue-avatar-candle" src="../images/rogue/sprite_card_char_in_candle.png" alt="烛火" />{% endif %}
+</div>
+{% endautoescape %}
+{% endmacro %}
+
+{% macro rogue_tag(tag) %}
+{% autoescape true %}
+<span class="rogue-tag">{% if tag.icon %}<img src="{{ tag.icon }}" alt="" />{% endif %}<span>{{ tag.name }}</span></span>
+{% endautoescape %}
+{% endmacro %}
+
+{% macro rogue_totem(totem, topic) %}
+{% autoescape true %}
+<div class="rogue-item">
+  {% if topic == 'rogue_1' %}
+    <img src="../images/rogue/capsule/{{ totem.id }}.png" alt="剧目" />
+  {% elif topic == 'rogue_2' %}
+    <img src="../images/rogue/mutation/pic_{{ totem.id }}.png" alt="符号认知" />
+  {% else %}
+    <img src="https://web.hycdn.cn/arknights/game/assets/roguelike_item/{{ totem.id }}.png" alt="主题物品" />
+    <span class="rogue-item-count">{{ totem.count }}</span>
+  {% endif %}
+</div>
+{% endautoescape %}
+{% endmacro %}

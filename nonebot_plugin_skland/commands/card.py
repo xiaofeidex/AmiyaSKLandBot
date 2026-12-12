@@ -1,0 +1,89 @@
+"""角色卡片相关命令（原版深色卡，保持 `/skland` 行为不变）。
+
+新版浅色档案卡是独立指令 `/方舟数据`，见 commands/ark_data.py。
+"""
+
+import json
+
+from nonebot import logger
+from nonebot.compat import model_dump
+from nonebot_plugin_orm import async_scoped_session
+from nonebot_plugin_user import UserSession, get_user
+from nonebot_plugin_alconna import At, Match, UniMessage
+from nonebot_plugin_argot import Argot, ArgotEvent, on_argot
+
+from ..schemas import Clue
+from ..config import config
+from ..ark_profile import fallback_text
+from ..player_data import get_ark_card
+from ..exception import SklandException
+from .selection import check_user_character
+from ..utils.background import get_background_image
+from ..render import render_ark_card, render_clue_board
+from ..utils.message import send_reaction, send_request_error, build_background_argot_segment
+
+
+async def card_handler(
+    session: async_scoped_session,
+    user_session: UserSession,
+    target: Match[At | int],
+    *,
+    role_index: int | None = None,
+):
+    """角色卡片查询"""
+
+    if target.available:
+        target_platform_id = target.result.target if isinstance(target.result, At) else target.result
+        target_id = (await get_user(user_session.platform, str(target_platform_id))).id
+    else:
+        target_id = user_session.user_id
+
+    selected = await check_user_character(target_id, user_session, session, app_code="arknights", role_index=role_index)
+    if selected is None:
+        return
+    user, ark_character = selected
+    send_reaction(user_session, "processing")
+
+    try:
+        info = await get_ark_card(user, ark_character)
+    except SklandException as error:
+        await session.commit()
+        await send_request_error(error)
+        return
+    await session.commit()
+    if not info:
+        return
+    background = await get_background_image("ark")
+
+    # 渲染失败不吞异常：退化成文字，避免用户看到「没反应」
+    try:
+        image = await render_ark_card(info, background)
+    except Exception as error:  # noqa: BLE001
+        logger.exception(f"[skland] 角色卡渲染失败，改用文字：{error}")
+        send_reaction(user_session, "done")
+        await UniMessage.text(fallback_text(info)).send(reply_to=True)
+        return
+
+    argot_seg = build_background_argot_segment(background)
+    msg = UniMessage.image(raw=image) + Argot(
+        "background", argot_seg, command="background", expired_at=config.argot_expire
+    )
+    meeting = getattr(getattr(info, "building", None), "meeting", None)
+    meeting_clue = getattr(meeting, "clue", None) if meeting else None
+    if meeting_clue is not None:
+        msg += Argot(
+            "clue",
+            command="clue",
+            expired_at=config.argot_expire,
+            extra={"data": json.dumps(model_dump(meeting_clue))},
+        )
+    send_reaction(user_session, "done")
+    await msg.send(reply_to=True)
+
+
+@on_argot("clue")
+async def clue_handler(event: ArgotEvent):
+    """线索板查看"""
+    argot_data = json.loads(event.extra["data"])
+    img = await render_clue_board(Clue(**argot_data))
+    await event.target.send(UniMessage.image(raw=img))

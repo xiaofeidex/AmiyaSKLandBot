@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>AmiyaBot · Stronghold Protocol</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 940px;
+      background: #060c0b;
+      color: #e2efe9;
+      font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      padding: 18px;
+    }
+
+    .card {
+      position: relative;
+      background: #0d1614;
+      border: 1px solid #22322e;
+    }
+
+    /* 四角框线 */
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 0 solid #2fd0ac;
+      z-index: 2;
+    }
+
+    .tl {
+      top: -1px;
+      left: -1px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+    }
+
+    .tr {
+      top: -1px;
+      right: -1px;
+      border-top-width: 2px;
+      border-right-width: 2px;
+    }
+
+    .bl {
+      bottom: -1px;
+      left: -1px;
+      border-bottom-width: 2px;
+      border-left-width: 2px;
+    }
+
+    .br {
+      bottom: -1px;
+      right: -1px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+    }
+
+    /* ============ 顶部 ============ */
+    .header {
+      position: relative;
+      padding: 24px 22px 20px;
+      background-color: #101c19;
+      background-size: cover;
+      background-position: center 40%;
+      border-bottom: 1px solid #22322e;
+      overflow: hidden;
+    }
+
+    .mask {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(6, 12, 11, .93) 0%,
+          rgba(6, 12, 11, .52) 42%,
+          rgba(6, 12, 11, .74) 100%),
+        linear-gradient(180deg, rgba(6, 12, 11, .35) 0%, rgba(6, 12, 11, .62) 100%);
+    }
+
+    .inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .h-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 74px;
+      height: 74px;
+      flex: none;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #16241f;
+      box-shadow: 0 0 0 1px #2a3b36;
+    }
+
+    .logo {
+      display: block;
+      height: 46px;
+      width: auto;
+      margin-bottom: 8px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #bed2cb;
+      white-space: nowrap;
+      letter-spacing: .02em;
+    }
+
+    .h-right {
+      flex: none;
+      text-align: right;
+      padding-left: 20px;
+    }
+
+    .trophy-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .trophy-icon {
+      width: 46px;
+      height: 46px;
+      flex: none;
+      object-fit: contain;
+    }
+
+    .trophy-num {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1;
+      color: #e2efe9;
+    }
+
+    .trophy-label {
+      font-size: 11px;
+      letter-spacing: .1em;
+      color: #93aaa3;
+      margin-top: 6px;
+    }
+
+    /* ============ 数据条 ============ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .stat {
+      position: relative;
+      padding: 16px 16px 17px;
+      border-right: 1px solid #1b2a26;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 0;
+      width: 26px;
+      height: 2px;
+      background: #2fd0ac;
+    }
+
+    .stat .k {
+      font-size: 12px;
+      color: #a9c0b9;
+      letter-spacing: .06em;
+    }
+
+    .stat .v {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      margin-top: 9px;
+      color: #e2efe9;
+    }
+
+    .stat .v small {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8ba39d;
+      margin-left: 2px;
+    }
+
+    /* ============ 常用盟约 ============ */
+    .bands {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: #0b1413;
+      border-top: 1px solid #1b2a26;
+      border-bottom: 1px solid #1b2a26;
+      font-size: 12px;
+      color: #93aaa3;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 4px;
+      border: 1px solid #24352f;
+      background: #12201d;
+      color: #9fd8c6;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chip-icon {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+
+    /* ============ 对局 ============ */
+    .row {
+      padding: 14px 16px 14px 20px;
+      border-bottom: 1px solid #1b2a26;
+      position: relative;
+    }
+
+    /* 通关：青绿底 + 左侧色条 */
+    .row.win {
+      background:
+        linear-gradient(155deg, rgba(47, 208, 172, .30) 0%, rgba(47, 208, 172, .13) 52%, rgba(6, 12, 11, 0) 88%);
+      box-shadow: inset 4px 0 0 0 #3fe3bb;
+    }
+
+    /* 中断：暗红底 + 左侧色条 */
+    .row.lose {
+      background:
+        linear-gradient(155deg, rgba(198, 88, 80, .32) 0%, rgba(198, 88, 80, .14) 52%, rgba(6, 12, 11, 0) 88%);
+      box-shadow: inset 4px 0 0 0 #e06a60;
+    }
+
+    /* 回合数字跟着染色，强化识别 */
+    .row.win .badge .r {
+      color: #6cf0c9;
+    }
+
+    .row.lose .badge .r {
+      color: #f4a09a;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      flex: none;
+      width: 62px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid;
+    }
+
+    .badge.win {
+      border-color: #1f6b53;
+      background: rgba(47, 208, 172, .10);
+      color: #4fe0b8;
+    }
+
+    .badge.lose {
+      border-color: #6b2b2b;
+      background: rgba(224, 88, 88, .10);
+      color: #f08a8a;
+    }
+
+    .badge .r {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .badge .l {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      margin-top: 4px;
+    }
+
+    .meta {
+      flex: none;
+      width: 208px;
+    }
+
+    .meta .t {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #e2efe9;
+    }
+
+    .band-icon {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      object-fit: contain;
+      background: #16241f;
+    }
+
+    .meta .s {
+      font-size: 12px;
+      color: #a9c0b9;
+      margin-top: 5px;
+    }
+
+    .squad {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .op {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #16241f;
+    }
+
+    .op.gold {
+      box-shadow: inset 0 0 0 2px #e3b341;
+      background: #2a2418;
+    }
+
+    .op img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .op .lv {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      min-width: 17px;
+      padding: 0 3px;
+      font-size: 9px;
+      line-height: 13px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      text-align: center;
+      color: #ffffff;
+      background: rgba(6, 12, 11, .85);
+      border-top-left-radius: 3px;
+    }
+
+    /* 星级配色：1 灰 2 白 3 绿 4 蓝 5 金 6 橙 */
+    .op .lv.lv1 {
+      background: #8a97a3;
+    }
+
+    .op .lv.lv2 {
+      background: #ffffff;
+      color: #33414f;
+      box-shadow: inset 0 0 0 1px rgba(23, 33, 43, .22);
+    }
+
+    .op .lv.lv3 {
+      background: #3aa76d;
+    }
+
+    .op .lv.lv4 {
+      background: #3b82c4;
+    }
+
+    .op .lv.lv5 {
+      background: #d9a520;
+    }
+
+    .op .lv.lv6 {
+      background: #e2701d;
+    }
+
+    .side {
+      flex: none;
+      width: 88px;
+      text-align: right;
+    }
+
+    .side .k {
+      font-size: 16px;
+      font-weight: 800;
+      color: #e2efe9;
+    }
+
+    .side .l {
+      font-size: 11px;
+      color: #93aaa3;
+      margin-top: 3px;
+    }
+
+    .row-bonds {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding-left: 78px;
+    }
+
+    .bonds-label {
+      font-size: 11px;
+      color: #93aaa3;
+      letter-spacing: .04em;
+    }
+
+    .bond {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px 2px 2px;
+      border: 1px solid #24352f;
+      background: #101c19;
+      font-size: 11px;
+      font-weight: 600;
+      color: #9fb8b1;
+    }
+
+    .bond .bx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      flex: none;
+      background: #1c2d28;
+    }
+
+    .bond .bx img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+    }
+
+    .bond b {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4fe0b8;
+      margin-left: 1px;
+    }
+
+    .empty {
+      padding: 34px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #93aaa3;
+    }
+
+    .footer {
+      padding: 12px 16px 14px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: #748a84;
+      background: #0b1413;
+      border-top: 1px solid #1b2a26;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div class="header"{% if banner %} style="background-image: url('{{ banner }}')"{% endif %}>
+        <div class="mask"></div>
+        <div class="inner">
+          <div class="h-left">
+            {% if avatar %}<img class="avatar" src="{{ avatar }}">{% endif %}
+            <div class="h-text">
+              {% if logo %}<img class="logo" src="{{ logo }}" alt="{{ season }}">{% endif %}
+              <div class="info">{{ info_line }}</div>
+            </div>
+          </div>
+          <div class="h-right">
+            <div class="trophy-row">
+              {% if trophy_icon %}<img class="trophy-icon" src="{{ trophy_icon }}" alt="奖杯 Lv.{{ trophy_level }}">{% endif %}
+              <div class="trophy-num">{{ trophy }}</div>
+            </div>
+            <div class="trophy-label">当前奖杯{% if trophy_level %} · Lv.{{ trophy_level }}{% endif %}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k">总场次</div>
+          <div class="v">{{ total }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">通关率</div>
+          <div class="v">{{ win_rate }}<small>%</small></div>
+        </div>
+        <div class="stat">
+          <div class="k">最高回合</div>
+          <div class="v">{{ best_round }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">平均回合</div>
+          <div class="v">{{ avg_round }}</div>
+        </div>
+        <div class="stat">
+          <div class="k">累计击杀</div>
+          <div class="v">{{ kills }}</div>
+        </div>
+      </div>
+
+      <div class="bands">
+        <span>常用盟约</span>
+        {% for b in top_bands %}<span class="chip"><img class="chip-icon" src="{{ b.icon }}">{{ b.name }} × {{ b.count }}</span>{% endfor %}
+      </div>
+
+      <div class="list">
+        {% for r in records %}
+        <div class="row {{ r.result_class }}">
+          <div class="row-main">
+            <div class="badge {{ r.result_class }}">
+              <div class="r">{{ r.round }}</div>
+              <div class="l">{{ r.result_label }}</div>
+            </div>
+            <div class="meta">
+              <div class="t"><img class="band-icon" src="{{ r.band_icon }}"><span>{{ r.band }}</span></div>
+              <div class="s">{{ r.difficulty }} · {{ r.mode }}</div>
+              <div class="s">{{ r.when }}</div>
+            </div>
+            <div class="squad">
+              {% for c in r.squad %}<div class="op {{ c.golden_class }}"><img src="{{ c.avatar }}"><span class="lv {{ c.level_class }}">{{ c.level_roman }}</span></div>{% endfor %}
+            </div>
+            <div class="side">
+              <div class="k">{{ r.kills }}</div>
+              <div class="l">击杀</div>
+            </div>
+          </div>
+          {% if r.bonds %}
+          <div class="row-bonds">
+            <span class="bonds-label">盟约叠层</span>
+            {% for b in r.bonds %}<span class="bond"><span class="bx"><img src="{{ b.icon }}"></span>{{ b.name }}<b>{{ b.layer }}</b></span>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        {% if empty_text %}
+        <div class="empty">{{ empty_text }}</div>
+        {% endif %}
+      </div>
+
+      <div class="footer">Deployed by 七罪Qiz　·　Generated by {{ brand }}</div>
+    </div>
+  </div>
+</body>
+
+</html>

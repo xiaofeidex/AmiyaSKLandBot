@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>AmiyaBot · Doctor Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 940px;
+      background: #eef2f6;
+      color: #17212b;
+      font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      padding: 18px;
+    }
+
+    /* ============ 顶部 ============ */
+    .header {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px 24px 18px;
+      background: #0f1c2b;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 46%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 40%, rgba(43, 179, 224, .16));
+      pointer-events: none;
+    }
+
+    .h-left {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .h-text {
+      min-width: 0;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #7fb6d6;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 16px;
+      height: 2px;
+      background: #2bb3e0;
+    }
+
+    .doctor {
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      color: #fff;
+    }
+
+    .doctor .tag {
+      color: #5b7f9c;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: #93aec5;
+    }
+
+    .meta b {
+      color: #d5e6f3;
+      font-weight: 600;
+    }
+
+    .meta span.dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #3d5871;
+    }
+
+    .h-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      align-self: stretch;
+      padding-bottom: 2px;
+    }
+
+    .brand {
+      text-align: right;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .6px;
+      color: #b9d3e5;
+    }
+
+    .brand-sub {
+      margin-top: 3px;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      color: #4f6b83;
+    }
+
+    .avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 3px;
+      border: 2px solid #2bb3e0;
+      object-fit: cover;
+      background: #16283a;
+    }
+
+    /* ============ 顶部数字条 ============ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      position: relative;
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      padding: 14px 16px 12px 18px;
+    }
+
+    .stat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 3px;
+      height: 26px;
+      background: #2bb3e0;
+    }
+
+    .stat .v {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      white-space: nowrap;
+    }
+
+    .stat.compact .v {
+      font-size: 19px;
+      letter-spacing: 0;
+      padding-top: 4px;
+    }
+
+    .stat .v small {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6a7f92;
+      margin-left: 3px;
+    }
+
+    .stat .k {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #6a7f92;
+    }
+
+    /* ============ 区块标题 ============ */
+    .section {
+      margin-top: 20px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .sec-head .mark {
+      width: 9px;
+      height: 9px;
+      background: #2bb3e0;
+      transform: rotate(45deg);
+    }
+
+    .sec-head .cn {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .sec-head .en {
+      margin-left: auto;
+      font-size: 10px;
+      letter-spacing: 2.4px;
+      color: #a9b7c4;
+      text-transform: uppercase;
+    }
+
+    .sec-head .count {
+      font-size: 10px;
+      color: #8ea1b2;
+      background: #e7edf3;
+      border-radius: 9px;
+      padding: 1px 7px;
+      margin-left: 8px;
+      letter-spacing: .5px;
+    }
+
+    .brand-meta {
+      margin-top: 4px;
+      font-size: 9px;
+      letter-spacing: 1.2px;
+      color: #4d6a83;
+    }
+
+    .sec-head .rule {
+      display: none;
+    }
+
+    /* ============ 实时数据 ============ */
+    .live {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .tile {
+      position: relative;
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      padding: 12px 14px 11px 16px;
+    }
+
+    .tile::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 2px;
+      height: 20px;
+      background: #9ecfe3;
+    }
+
+    .tile.warn::before {
+      background: #e8a33d;
+    }
+
+    .tile .k {
+      font-size: 12px;
+      color: #6a7f92;
+    }
+
+    .tile .v {
+      margin-top: 4px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+
+    .tile .v small {
+      font-size: 12px;
+      font-weight: 500;
+      color: #8ea1b2;
+    }
+
+    .tile .s {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #a3b1bd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ============ 助战 ============ */
+    .assists {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .assist {
+      display: flex;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      padding: 12px;
+    }
+
+    .assist .pic {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      flex: 0 0 74px;
+      border: 1px solid #dfe6ed;
+      background: #f2f6fa;
+      overflow: hidden;
+    }
+
+    .assist .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .assist .info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .assist .name {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .assist .name .elite {
+      height: 15px;
+    }
+
+    .assist .lv {
+      font-size: 12px;
+      color: #6a7f92;
+    }
+
+    .assist .skill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #3f566b;
+    }
+
+    .assist .skill img {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+    }
+
+    .assist .equip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #8ea1b2;
+    }
+
+    .assist .equip img {
+      height: 15px;
+    }
+
+    /* ============ 集成战略 ============ */
+    .table {
+      background: #fff;
+      border: 1px solid #e3e8ee;
+    }
+
+    .table table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .table col.c-theme { width: 33%; }
+    .table col.c-bp { width: 12%; }
+    .table col.c-end { width: 10%; }
+    .table col.c-item { width: 13%; }
+    .table col.c-medal { width: 16%; }
+    .table col.c-gold { width: 16%; }
+
+    .table th {
+      font-size: 11px;
+      font-weight: 600;
+      color: #8ea1b2;
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e9eef4;
+      background: #f7fafc;
+    }
+
+    .table th:first-child {
+      text-align: left;
+    }
+
+    .table td {
+      font-size: 13.5px;
+      padding: 9px 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-bottom: 1px solid #f0f4f8;
+      text-align: right;
+      color: #26364a;
+    }
+
+    .table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .table tr:nth-child(even) td {
+      background: #fafcfe;
+    }
+
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table .zero {
+      color: #b9c6d2;
+    }
+
+    /* ============ 基建 ============ */
+    .base {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .room {
+      position: relative;
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      padding: 8px 10px 8px 12px;
+    }
+
+    .room::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 2px;
+      height: 15px;
+      background: #9ecfe3;
+    }
+
+    .room .top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .room .rname {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .room .rlv {
+      font-size: 11px;
+      color: #8ea1b2;
+    }
+
+    .room .note {
+      margin-top: 1px;
+      font-size: 10px;
+      color: #a3b1bd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .room .chars {
+      margin-top: 6px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .room .chars img {
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      border: 1px solid #e2e8ef;
+      background: #f2f6fa;
+      object-fit: cover;
+    }
+
+    .room .empty {
+      font-size: 11px;
+      color: #c2ccd6;
+    }
+
+    /* ============ 页脚 ============ */
+    .footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid #dde5ec;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #9dabb8;
+      letter-spacing: .5px;
+    }
+
+    .footer .fl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer .fl i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #2bb3e0;
+      display: inline-block;
+    }
+
+    .footer .fr {
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #8798a7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- ======== 顶部 ======== -->
+    <div class="header">
+      <div class="h-left">
+        <img class="avatar" src="{{ doctor.avatar }}" alt="" />
+        <div class="h-text">
+          <div class="kicker">DOCTOR PROFILE</div>
+          <div class="doctor">{{ doctor.name }}<span class="tag">#{{ doctor.tag }}</span></div>
+          <div class="meta">
+            <span>UID <b>{{ doctor.uid }}</b></span>
+            <span class="dot"></span>
+            <span><b>{{ doctor.server }}</b></span>
+            <span class="dot"></span>
+            <span>Lv.<b>{{ doctor.level }}</b></span>
+            <span class="dot"></span>
+            <span>入职 <b>{{ doctor.register }}</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="h-right">
+        <div class="brand">
+          <div class="brand-name">Deployed by 七罪Qiz　·　Generated by {{ brand }}</div>
+          <div class="brand-sub">{{ version }} · {{ fetched_at }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== 顶部数字条 ======== -->
+    <div class="stats">
+      {% for s in stats %}
+      <div class="stat{% if s.compact %} compact{% endif %}">
+        <div class="v">{{ s.value }}{% if s.unit %}<small>{{ s.unit }}</small>{% endif %}</div>
+        <div class="k">{{ s.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- ======== 实时数据 ======== -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="mark"></span>
+        <span class="cn">实时数据</span>
+        <span class="count">{{ live | length }}</span>
+        <span class="en">Live Status</span>
+      </div>
+      <div class="live">
+        {% for t in live %}
+        <div class="tile{% if t.warn %} warn{% endif %}">
+          <div class="k">{{ t.label }}</div>
+          <div class="v">{{ t.value }}{% if t.max %}<small> / {{ t.max }}</small>{% endif %}</div>
+          {% if t.sub %}<div class="s">{{ t.sub }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ======== 助战干员 ======== -->
+    {% if assists %}
+    <div class="section">
+      <div class="sec-head">
+        <span class="mark"></span>
+        <span class="cn">助战干员</span>
+        <span class="count">{{ assists | length }}</span>
+        <span class="en">Support Units</span>
+      </div>
+      <div class="assists">
+        {% for a in assists %}
+        <div class="assist">
+          <div class="pic"><img src="{{ a.portrait }}" alt="" /></div>
+          <div class="info">
+            <div class="name">{{ a.name }}{% if a.elite %}<img class="elite" src="{{ a.elite }}" />{% endif %}</div>
+            <div class="lv">Lv.{{ a.level }} · 潜能 {{ a.potential }}</div>
+            <div class="skill">
+              {% if a.skill_icon %}<img src="{{ a.skill_icon }}" />{% endif %}
+              <span>{{ a.skill_text }}</span>
+            </div>
+            <div class="equip">
+              {% if a.equip_icon %}<img src="{{ a.equip_icon }}" />{% endif %}
+              <span>{{ a.equip_text }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ======== 集成战略 ======== -->
+    {% if rogue %}
+    <div class="section">
+      <div class="sec-head">
+        <span class="mark"></span>
+        <span class="cn">集成战略</span>
+        <span class="count">{{ rogue | length }}</span>
+        <span class="en">Integrated Strategies</span>
+      </div>
+      <div class="table">
+        <table>
+          <colgroup>
+            <col class="c-theme" /><col class="c-bp" /><col class="c-end" /><col class="c-item" /><col class="c-medal" /><col class="c-gold" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>主题</th>
+              <th>BP 等级</th>
+              <th>结局</th>
+              <th>收藏品</th>
+              <th>勋章</th>
+              <th>源石锭</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rogue %}
+            <tr>
+              <td>{{ r.name }}</td>
+              <td class="{% if not r.bp %}zero{% endif %}">{{ r.bp }}</td>
+              <td class="{% if not r.endings %}zero{% endif %}">{{ r.endings }}</td>
+              <td class="{% if not r.relics %}zero{% endif %}">{{ r.relics }}</td>
+              <td class="{% if not r.medals_num %}zero{% endif %}">{{ r.medals }}</td>
+              <td class="{% if not r.ingots %}zero{% endif %}">{{ r.ingots }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ======== 基建 ======== -->
+    {% if rooms %}
+    <div class="section">
+      <div class="sec-head">
+        <span class="mark"></span>
+        <span class="cn">基建</span>
+        <span class="count">{{ rooms | length }}</span>
+        <span class="en">Base / RIIC</span>
+      </div>
+      <div class="base">
+        {% for room in rooms %}
+        <div class="room">
+          <div class="top">
+            <span class="rname">{{ room.name }}</span>
+            <span class="rlv">Lv.{{ room.level }}</span>
+          </div>
+          {% if room.note %}<div class="note">{{ room.note }}</div>{% endif %}
+          <div class="chars">
+            {% if room.chars %}
+            {% for c in room.chars %}
+            <img src="{{ c.avatar }}" alt="{{ c.name }}" title="{{ c.name }}" />
+            {% endfor %}
+            {% else %}
+            <span class="empty">空闲中</span>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ======== 页脚 ======== -->
+    <div class="footer">
+      <div class="fl"><i></i><span>{{ footer.left }}</span></div>
+      <div class="fr">{{ brand | upper }} / DOCTOR PROFILE</div>
+    </div>
+
+  </div>
+</body>
+
+</html>

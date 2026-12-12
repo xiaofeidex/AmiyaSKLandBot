@@ -1,0 +1,74 @@
+[project]
+name = "nonebot-plugin-skland"
+version = "0.10.11"
+description = "基于森空岛的 NoneBot2 明日方舟与终末地数据查询、签到及战绩插件（Qiz 定制：DOCTOR PROFILE 档案卡 + 功能总览卡 + 卫戍协议战绩）"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "FrostN0v0", email = "1614591760@qq.com" }]
+keywords = ["nonebot2", "skland", "arknights", "endfield"]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Plugins",
+    "Framework :: AsyncIO",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "httpx>=0.27.0",
+    "nonebot-plugin-alconna>=0.57.1",
+    "nonebot-plugin-apscheduler>=0.5.0",
+    "nonebot-plugin-argot>=0.2.1",
+    "nonebot-plugin-htmlrender[playwright]>=0.6.5",
+    "nonebot-plugin-localstore>=0.7.3",
+    "nonebot-plugin-orm>=0.7.6",
+    "nonebot-plugin-user>=0.5.0",
+    "nonebot-plugin-waiter>=0.8.0",
+    "nonebot2>=2.4.2",
+    "qrcode[pil]>=7.4.2",
+    "rich>=13.9.4",
+    "arclet-alconna>=1.8.44",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2.0",
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+homepage = "https://github.com/xiaofeidex/AmiyaSKLandBot"
+repository = "https://github.com/xiaofeidex/AmiyaSKLandBot"
+issues = "https://github.com/xiaofeidex/AmiyaSKLandBot/issues"
+changelog = "https://github.com/xiaofeidex/AmiyaSKLandBot/blob/main/CHANGELOG.md"
+upstream = "https://github.com/FrostN0v0/nonebot-plugin-skland"
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["nonebot_plugin_skland*"]
+
+[tool.setuptools.package-data]
+nonebot_plugin_skland = [
+    "migrations/*.py",
+    "resources/**/*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "UP", "C", "T", "PYI", "PT", "Q"]
+ignore = ["E402", "C901"]

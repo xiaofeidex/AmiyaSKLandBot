@@ -1,0 +1,85 @@
+{% extends 'rogue_base.html.jinja2' %}
+{% from 'rogue_macros.html.jinja2' import rogue_band, rogue_empty, rogue_info_char, rogue_record_tags, rogue_section_title, rogue_tag, rogue_totem %}
+{% block page_id %}detail{% endblock %}
+{% block title %}单局详情{% endblock %}
+{% block hero %}
+{% autoescape true %}
+<section class="rogue-hero rogue-result">
+  {% if record %}
+    {#- 与总览卡一致：没有关卡与最终阵容的记录不展示残留字段 -#}
+    {%- set no_run_data = not record.lastStage and not record.lastChars -%}
+    {% if no_run_data %}
+    <div class="rogue-result-summary rogue-result-empty">
+      <h1>NULL</h1>
+      <span class="rogue-index">#{{ id }}</span>
+    </div>
+    {% else %}
+    <div class="rogue-result-summary">
+      <div class="rogue-result-main">
+        <p class="rogue-outcome {{ 'is-success' if record.success else 'is-failure' }}">{{ '胜利 / OPERATION CLEAR' if record.success else '失败 / OPERATION FAILED' }}</p>
+        <h1>{{ record.lastStage }}</h1>
+      </div>
+      <div class="rogue-result-score"><strong>{{ '{:,}'.format(record.score) }}</strong><span>得分</span></div>
+    </div>
+    <div class="rogue-result-foot">
+      <div class="rogue-result-meta">
+        <p>{{ theme[0] }}</p>
+        <p>{{ record.mode }} · {{ record.modeGrade }}</p>
+        <p><span class="rogue-index">#{{ id }}</span> · {{ record.endTs | format_timestamp_str }}</p>
+        {{ rogue_band(record.band, topic) }}
+      </div>
+      {{ rogue_record_tags(record) }}
+    </div>
+    {% endif %}
+  {% else %}<h1>未找到这条战绩</h1><p>请检查战绩序号，或重新查询总览。</p>{% endif %}
+</section>
+{% endautoescape %}
+{% endblock %}
+{% block content %}
+{% autoescape true %}
+{% if record and (record.lastStage or record.lastChars) %}
+<div class="rogue-detail-grid">
+<section class="rogue-section rogue-span-5">
+  {{ rogue_section_title('初始干员', 'INITIAL TEAM') }}
+  <div class="rogue-operator-grid">{% for char in record.initChars %}{{ rogue_info_char(char) }}
+  {% else %}{{ rogue_empty('NULL') }}{% endfor %}</div>
+</section>
+<section class="rogue-section rogue-span-4">
+  {{ rogue_section_title('历程回顾', 'JOURNEY') }}
+  <div class="rogue-journey">
+    {#- 该容器为 pre-line，模板缩进中的换行会变成空行，故循环标签紧贴内容输出 -#}
+    {%- if record.endingText and record.endingText | loads_json %}{% for text in record.endingText | loads_json %}<span>{{ text.content }}</span>{% endfor %}
+    {%- else %}{{ rogue_empty('NULL') }}{% endif %}
+  </div>
+  <div class="rogue-time-range"><span>开始 {{ record.startTs | format_timestamp_str }}</span><span>结束 {{ record.endTs | format_timestamp_str }}</span></div>
+</section>
+<section class="rogue-section rogue-span-3">
+  {{ rogue_section_title(theme[2], 'SPECIAL ITEMS') }}
+  <div class="rogue-item-grid">{% for totem in record.totemList %}{{ rogue_totem(totem, topic) }}
+  {% else %}{{ rogue_empty('NULL') }}{% endfor %}</div>
+</section>
+<section class="rogue-section rogue-span-8">
+  {{ rogue_section_title('招募干员', 'ROSTER', record.troopChars | length) }}
+  <div class="rogue-operator-grid">{% for char in record.troopChars %}{{ rogue_info_char(char) }}
+  {% else %}{{ rogue_empty('NULL') }}{% endfor %}</div>
+</section>
+<section class="rogue-section rogue-span-4">
+  {{ rogue_section_title('单局统计', 'RUN STATISTICS') }}
+  <div class="rogue-stat-grid">
+    {% for label, value in [('通过层数', record.cntCrossedZone), ('通过步数', record.cntArrivedNode), ('普通战斗', record.cntBattleNormal), ('精英战斗', record.cntBattleElite), ('领袖战斗', record.cntBattleBoss), ('获得物品', record.cntGainRelicItem), ('招募干员次数', record.cntRecruitUpgrade)] %}
+      <div class="rogue-stat"><strong>{{ value }}</strong><span>{{ label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="rogue-section rogue-span-12">
+  {{ rogue_section_title('收藏品', 'COLLECTION', record.gainRelicList | length) }}
+  <div class="rogue-item-grid">
+    {% for relic in record.gainRelicList %}
+      <div class="rogue-item"><img src="https://web.hycdn.cn/arknights/game/assets/roguelike_item/{{ relic }}.png" alt="收藏品 {{ loop.index }}" /></div>
+    {% else %}{{ rogue_empty('NULL') }}{% endfor %}
+  </div>
+</section>
+</div>
+{% endif %}
+{% endautoescape %}
+{% endblock %}
