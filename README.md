@@ -13,6 +13,7 @@
 - **终末地**：角色卡片、每日签到、抽卡记录（自动分页）、战争回响战绩
 - **图片交互**：`background` / `clue` 暗语、功能总览卡、卡片渲染失败时自动降级为文字
 - **自动化**：每日 00:15 / 00:20 自动签到，每日 09:00 自动更新游戏数据
+- **[罗德岛动态频道播报](docs/ricc.md)**（默认关闭）。一个 QQ 号向配置好的群发送竖版卡片，音乐帖另附最多 30 秒试听。管理员只在私聊中操作。
 
 ## 环境要求
 
@@ -87,6 +88,15 @@ skland [@目标|QQ号] [-r 角色序号]
 | `skland__github_token` | `""` | GitHub Token（只发给官方 API） |
 | `skland__check_res_update` | `False` | 启动时是否检查图片资源更新 |
 | `skland__auto_update_resources` | `True` | 每日 09:00 自动更新游戏数据 |
+| `skland__ricc_enabled` | `False` | 加载动态任务。正式发送需管理员另行开启 |
+| `skland__ricc_bot_id` | 空 | OneBot V11 机器人 QQ 号 |
+| `skland__ricc_admin_id` | 空 | 唯一的私聊管理员 QQ 号 |
+| `skland__ricc_source_uid` | 空 | 运营者授权且已绑定的方舟游戏 UID，必须唯一匹配 |
+| `skland__ricc_groups` | `[]` | 正式群号字符串列表 |
+| `skland__ricc_test_group` | 空 | 独立测试群号，不能出现在正式列表 |
+| `skland__ricc_interval` | `900` | 频道检查周期，单位秒，最低 60 |
+| `skland__ricc_quiet_start` / `skland__ricc_quiet_end` | `0` / `8` | 北京时间静默起止小时，包含开始、不含结束 |
+| `skland__ricc_backlog_limit` | `3` | 每群自动补发上限，超过后等待管理员处理 |
 | `skland__ark_portrait_cache_enabled` | `False` | 渲染时顺带缓存方舟干员半身图 |
 | `skland__background_source` | `default` | 角色卡背景：`default` / `Lolicon` / `random` / `{"uri": ...}` |
 | `skland__endfield_background_simple` | `False` | 终末地简化背景 |

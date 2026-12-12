@@ -3,6 +3,45 @@ from sqlalchemy.orm import Mapped, relationship, mapped_column
 from sqlalchemy import VARCHAR, Text, BigInteger, ForeignKey, UniqueConstraint
 
 
+class RiccState(Model):
+    """One configured publisher. No login credentials in channel storage."""
+
+    __tablename__ = "skland_ricc_state"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
+    identity: Mapped[str] = mapped_column(VARCHAR(64), default="")
+    verified: Mapped[bool] = mapped_column(default=False)
+    renewed: Mapped[bool] = mapped_column(default=False)
+    tested: Mapped[str] = mapped_column(VARCHAR(32), default="")
+    active: Mapped[bool] = mapped_column(default=False)
+    groups: Mapped[str] = mapped_column(Text, default="[]")
+    synced: Mapped[int] = mapped_column(BigInteger, default=0)
+    alerts: Mapped[str] = mapped_column(Text, default="{}")
+
+
+class RiccPost(Model):
+    __tablename__ = "skland_ricc_post"
+
+    post_id: Mapped[str] = mapped_column(VARCHAR(128), primary_key=True)
+    payload: Mapped[str] = mapped_column(Text)
+    seen: Mapped[int] = mapped_column(BigInteger)
+
+
+class RiccDelivery(Model):
+    __tablename__ = "skland_ricc_delivery"
+    __table_args__ = (UniqueConstraint("group_id", "post_id", name="uq_ricc_group_post"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    group_id: Mapped[str] = mapped_column(VARCHAR(32), index=True)
+    post_id: Mapped[str] = mapped_column(ForeignKey("skland_ricc_post.post_id"))
+    status: Mapped[str] = mapped_column(VARCHAR(16), index=True)
+    part: Mapped[str] = mapped_column(VARCHAR(8), default="card")
+    card_at: Mapped[int] = mapped_column(BigInteger, default=0)
+    attempts: Mapped[int] = mapped_column(default=0)
+    due: Mapped[int] = mapped_column(BigInteger, default=0)
+    updated: Mapped[int] = mapped_column(BigInteger, default=0)
+
+
 class SkUser(Model):
     __tablename__ = "skland_user"
 

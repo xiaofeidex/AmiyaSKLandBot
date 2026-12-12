@@ -48,6 +48,18 @@ class CustomSource(BaseModel):
 
 
 class ScopedConfig(BaseModel):
+    # Scope is controlled by the server only. QQ commands cannot write these.
+    ricc_enabled: bool = False
+    ricc_bot_id: str = ""
+    ricc_admin_id: str = ""
+    ricc_source_uid: str = ""
+    ricc_groups: list[str] = Field(default_factory=list)
+    ricc_test_group: str = ""
+    ricc_interval: int = Field(default=900, ge=60)
+    ricc_quiet_start: int = Field(default=0, ge=0, le=23)
+    ricc_quiet_end: int = Field(default=8, ge=0, le=23)
+    ricc_backlog_limit: int = Field(default=3, ge=1)
+
     github_proxy_url: str = "https://gh-proxy.com/"
     """GitHub 代理 URL"""
     github_token: str = ""

@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+# 仅私聊管理员可用的动态管理命令不进入公开功能总览。
 FEATURES: list[dict] = [
     # ---------------- 账号与角色 ----------------
     {

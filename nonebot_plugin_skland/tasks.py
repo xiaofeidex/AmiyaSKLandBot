@@ -53,3 +53,15 @@ async def run_daily_resource_update() -> None:
         return
     log = logger.warning if result.failed else logger.info
     log("每日数据资源更新：" + "；".join(result.messages))
+
+
+if config.ricc_enabled:
+    @scheduler.scheduled_job("cron", second="*/15", id="skland_ricc", max_instances=1, coalesce=True)
+    async def run_ricc() -> None:
+        """Lightweight outbox tick. Channel queries have their own slower interval."""
+        try:
+            from .ricc.service import runtime
+
+            await runtime.tick()
+        except Exception as error:
+            logger.error(f"[RICC] 任务异常（{type(error).__name__}），请检查迁移及配置")

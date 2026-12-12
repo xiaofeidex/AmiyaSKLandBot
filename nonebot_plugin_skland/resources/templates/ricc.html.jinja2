@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self' file: data: http: https:">
+<style>
+@font-face{font-family:Channel;src:url(../fonts/ricc/SourceHanSansCN-Medium.otf);font-weight:400 500}
+@font-face{font-family:Channel;src:url(../fonts/ricc/SourceHanSansCN-Bold.otf);font-weight:700}
+@font-face{font-family:Code;src:url(../fonts/ricc/SourceCodePro-Medium.woff2)}
+*{box-sizing:border-box}
+body{font-synthesis:none;margin:0;color:#303030;background:#e6efef;font:26px/1.6 Channel,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{padding:29px 28px 22px;position:relative;overflow:hidden;background:
+linear-gradient(110deg,#2be0d9,#18cece 68%,#1ad6d4) top / 100% 165px no-repeat,
+linear-gradient(90deg,#a2b8b520 1px,transparent 1px),linear-gradient(#a2b8b520 1px,transparent 1px),#ebf0f0;
+background-size:100% 165px,36px 36px,36px 36px,auto}
+header,footer,.author,.track,.likes{display:flex;align-items:center}
+header{height:58px;color:#083f43;margin:0 6px 25px;gap:12px;position:relative}
+header strong{display:block;font-size:27px;line-height:34px;letter-spacing:1.5px}
+header small{display:block;font:13px Code;letter-spacing:-.18px}
+header b{margin-left:auto;font:21px Code;letter-spacing:1px;color:#155c61}
+.signal{position:absolute;right:-104px;top:-137px;width:298px;height:298px;border:1px solid #fff4;
+border-radius:50%;box-shadow:0 0 0 28px #ffffff0f,0 0 0 61px #ffffff10,0 0 0 85px #ffffff0a}
+article{position:relative;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 5px 18px #36484912}
+.author{padding:29px 30px 0;gap:19px}
+.avatar{position:relative;flex:none;height:80px;width:80px}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#d9f2ef}
+
+.name{color:#252525;font-size:31px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+.location{font:18px/1.35 Code,Channel,"Microsoft YaHei",sans-serif;color:#748387;overflow-wrap:anywhere;margin-top:3px}
+.dots{margin-left:auto;display:flex;gap:6px}
+.dots i{width:7px;height:7px;background:#bdc8c9;border-radius:50%}
+.copy{white-space:pre-wrap;overflow-wrap:anywhere;margin:24px 30px 29px;font-weight:500;font-size:26px;line-height:1.58}
+.copy img{height:1.32em;width:1.32em;object-fit:contain;vertical-align:-.31em;margin:0 .06em}
+.gallery{display:grid;gap:8px;margin:0 16px 16px;border-radius:16px;overflow:hidden}
+.gallery.multi{grid-template-columns:1fr 1fr;align-items:center;background:#f1f6f6}
+.gallery.multi img:last-child:nth-child(odd){grid-column:1/-1}
+.gallery img{width:100%;max-height:1040px;object-fit:contain;display:block}
+.text{margin:28px 20px 20px;border-radius:18px;padding:30px;background:
+radial-gradient(ellipse at top right,#c7f2ed,transparent 56%),linear-gradient(130deg,#f2fafa,#e8efef)}
+.text .copy{margin:0;font-size:26px;line-height:1.69}
+.text svg{margin-bottom:14px;display:block}
+.music{margin:28px 17px 17px;border-radius:18px;color:white;
+background:linear-gradient(140deg,#19353e,#123241 55%,#157277);overflow:hidden}
+.sleeve{position:relative;padding:38px 0 38px 42px;isolation:isolate;overflow:hidden;
+background:radial-gradient(ellipse at 74% 35%,#419795,#1c5866 55%,#133646)}
+.sleeve img{display:block;width:360px;aspect-ratio:1;object-fit:contain;border-radius:6px;
+box-shadow:0 10px 32px #051b2c77,8px 0 10px #051b2c44;background:#163941}
+.vinyl{position:absolute;z-index:-1;right:36px;top:50%;transform:translateY(-50%);width:350px;height:350px;
+border-radius:50%;border:4px solid #101f25;box-shadow:6px 18px 24px #06142799;background:
+radial-gradient(circle,#18343c 2%,#d2f0e9 2.5%,#61cfc9 3%,#409ba3 19%,#122730 19.4%,transparent 20%),
+repeating-radial-gradient(circle,#0b1e2699 0 1px,transparent 1px 3px),
+conic-gradient(from 20deg,#0d171f,#49626a 11%,#12202a 25%,#13242c 36%,#56717a 42%,#0d171f 50%,#46606a 65%,#0d171f)}
+.sleeve:after{content:"MUSIC  /  RICC";position:absolute;right:25px;bottom:14px;
+font:13px Code;letter-spacing:1px;color:#a8cbd2}
+.track{padding:23px 24px 25px;gap:18px}
+.track strong{font-size:28px;line-height:1.5;display:block;overflow-wrap:anywhere}
+.track .copy{margin:0;font-size:20px;color:#b0d8da}
+.disc{flex:none;display:grid;place-items:center;width:63px;height:63px;border:1px solid #97e1df88;
+border-radius:50%;box-shadow:inset 0 0 0 7px #ffffff0c;background:#0a283c}
+.wave{margin-left:auto;display:flex;gap:5px;align-items:center}
+.wave i{background:#59e2d8;width:4px;border-radius:4px}
+.likes{gap:9px;font-size:20px;color:#476564;padding:12px 26px 25px;overflow-wrap:anywhere}
+footer{margin:22px 7px 0;gap:12px;color:#708686;font:15px Code;letter-spacing:1px}
+footer span{height:1px;flex:1;background:#bacbca}
+footer i{background:repeating-linear-gradient(115deg,#91aaa9 0 3px,transparent 3px 7px);width:50px;height:12px}
+</style></head>
+{% macro copy() -%}
+<div class="copy">{% for token in tokens %}{% if token.image is defined %}<img src="{{ images[token.image] }}">{% else %}<span{% if token.color %} style="color:{{ token.color }}"{% endif %}>{{ token.text }}</span>{% endif %}{% endfor %}</div>
+{%- endmacro %}
+<body><main><div class="signal"></div>
+<header>
+<svg width="54" height="54" viewBox="0 0 54 54" fill="#09464a"><path fill-rule="evenodd" d="M24 3a19 19 0 1 1-12 34l-8 2 4-10A19 19 0 0 1 24 3Zm0 9a10 10 0 1 0 .1 20 10 10 0 0 0-.1-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/><circle cx="46" cy="6" r="5" fill="#fff"/><path d="M6 49h29l10-9H34L6 45z"/></svg>
+<div><strong>罗德岛动态频道</strong><small>Rhodes Island Communication Channel</small></div>
+<b>{{ {'text':'Text.', 'pic':'Pic.', 'music':'Music.'}[post.type] }}</b>
+</header>
+<article>
+<div class="author">
+<div class="avatar"><img src="{{ images[post.author.avatar] }}"></div>
+<div><div class="name">{{ post.author.name }}</div>
+{% if post.title and post.type != 'music' %}<div class="location">{{ post.title }}</div>{% endif %}</div>
+<div class="dots"><i></i><i></i><i></i></div></div>
+{% if post.type == 'music' %}
+<div class="music">
+{% for url in post.pictures %}<div class="sleeve"><div class="vinyl"></div><img src="{{ images[url] }}"></div>{% endfor %}
+<div class="track">
+<div class="disc"><svg width="33" height="33" viewBox="0 0 32 32" fill="#73eee4"><path d="M11 6l16-4v19a5 4 0 1 1-3-3.7V9l-10 2.5V24a5 4 0 1 1-3-3.7Z"/></svg></div>
+<div><strong>{{ post.title or post.assets[0].name or '音乐分享' }}</strong>{{ copy() }}</div>
+<div class="wave">{% for h in [12,24,18,35,46,24,14,32,23,10] %}<i style="height:{{ h }}px"></i>{% endfor %}</div>
+</div></div>
+{% elif post.type == 'pic' %}
+{{ copy() }}
+<div class="gallery{% if post.pictures|length > 1 %} multi{% endif %}">{% for url in post.pictures %}<img src="{{ images[url] }}">{% endfor %}</div>
+{% else %}
+<div class="text"><svg viewBox="0 0 52 32" width="44" height="27" fill="#21bcb7"><path d="M0 32V16L11 0H22L13 14H21V32ZM28 32V16L39 0H50L41 14H49V32Z"/></svg>{{ copy() }}</div>
+{% endif %}
+{% if post.likedBy %}<div class="likes"><svg width="23" height="23" viewBox="0 0 24 24" fill="#18bfb6"><path d="M12 22 2 12C-4 4 6-2 12 5c6-7 16-1 10 7Z"/></svg>{{ post.likedBy | map(attribute='name') | join('、') }} 赞了这条动态</div>{% endif %}
+</article>
+<footer>RHODES ISLAND<span></span><i></i>RICC</footer>
+</main></body></html>

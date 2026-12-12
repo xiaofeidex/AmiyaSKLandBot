@@ -1,6 +1,8 @@
 """命令定义和匹配器"""
 
 from arclet.alconna import config as alc_config
+from nonebot import on_command
+from nonebot.adapters import Bot, Event
 from nonebot_plugin_argot import ArgotExtension
 from nonebot_plugin_alconna.builtins.extensions import ReplyRecordExtension
 from nonebot_plugin_alconna import (
@@ -18,6 +20,21 @@ from nonebot_plugin_alconna import (
 
 ns = Namespace("skland", disable_builtin_options=set())
 alc_config.namespaces["skland"] = ns
+
+
+async def ricc_admin(bot: Bot, event: Event) -> bool:
+    from .config import config
+
+    return (
+        config.ricc_enabled
+        and bot.adapter.get_name() == "OneBot V11"
+        and bot.self_id == config.ricc_bot_id
+        and getattr(event, "message_type", None) == "private"
+        and event.get_user_id() == config.ricc_admin_id
+    )
+
+
+ricc_manage = on_command("动态管理", rule=ricc_admin, priority=5, block=True)
 
 
 def _role_option() -> Option:

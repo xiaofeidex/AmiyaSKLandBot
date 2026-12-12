@@ -5,8 +5,8 @@ nonebot-plugin-skland
 """
 
 from nonebot import require, logger
-from nonebot.adapters import Bot
-from nonebot.params import Depends
+from nonebot.adapters import Bot, Message
+from nonebot.params import Depends, CommandArg
 from nonebot.permission import SuperUser
 from nonebot.plugin import PluginMetadata, inherit_supported_adapters
 
@@ -27,7 +27,7 @@ from nonebot_plugin_alconna.builtins.extensions import ReplyRecordExtension
 from . import hook as hook
 from .config import Config
 from .version import VERSION
-from .matcher import ark_data, skland
+from .matcher import ark_data, skland, ricc_manage
 from .extras import extra_data
 from . import tasks as tasks  # noqa: F401
 
@@ -45,6 +45,14 @@ __plugin_meta__ = PluginMetadata(
     },
 )
 __plugin_meta__.extra.update(extra_data)
+
+
+@ricc_manage.handle()
+async def _ricc_admin(args: Message = CommandArg()) -> None:
+    from .commands.ricc import manage
+    from nonebot_plugin_alconna import UniMessage
+
+    await UniMessage.text(await manage(args.extract_plain_text())).send()
 
 
 @ark_data.handle()
