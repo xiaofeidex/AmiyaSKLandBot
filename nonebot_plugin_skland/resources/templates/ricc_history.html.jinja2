@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src 'self' file: data:">
+<style>
+@font-face{font-family:Channel;src:url(../fonts/ricc/SourceHanSansCN-Medium.otf);font-weight:400 500}
+@font-face{font-family:Channel;src:url(../fonts/ricc/SourceHanSansCN-Bold.otf);font-weight:700}
+@font-face{font-family:Code;src:url(../fonts/ricc/SourceCodePro-Medium.woff2)}
+*{box-sizing:border-box}
+body{font-synthesis:none;margin:0;color:#303030;background:#e6efef;
+font:24px/1.5 Channel,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{padding:29px 28px 22px;position:relative;overflow:hidden;background:
+linear-gradient(110deg,#2be0d9,#18cece 68%,#1ad6d4) top / 100% 165px no-repeat,
+linear-gradient(90deg,#a2b8b520 1px,transparent 1px),linear-gradient(#a2b8b520 1px,transparent 1px),#ebf0f0;
+background-size:100% 165px,36px 36px,36px 36px,auto}
+header{height:58px;color:#083f43;margin:0 6px 25px;display:flex;align-items:center;gap:12px;position:relative}
+header strong{display:block;font-size:27px;line-height:34px;letter-spacing:1.5px}
+header small{display:block;font:13px Code;letter-spacing:-.18px}
+header b{margin-left:auto;font:21px Code;letter-spacing:1px;color:#155c61}
+.signal{position:absolute;right:-104px;top:-137px;width:298px;height:298px;border:1px solid #fff4;border-radius:50%;
+box-shadow:0 0 0 28px #ffffff0f,0 0 0 61px #ffffff10,0 0 0 85px #ffffff0a}
+.board{position:relative;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 5px 18px #36484912}
+.board-head{display:flex;align-items:baseline;gap:12px;padding:30px 30px 20px;border-bottom:1px solid #edf3f3}
+.board-head strong{font-size:31px;font-weight:700;color:#1c2c2c;letter-spacing:.5px}
+.board-head small{margin-left:auto;font:14px Code;color:#8aa3a2;letter-spacing:1px}
+ol{list-style:none;margin:0;padding:6px 30px 10px}
+li{display:flex;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid #f0f5f5}
+li:last-child{border-bottom:none}
+.no{flex:none;width:46px;font:20px Code;color:#18b6b1;letter-spacing:1px}
+.kind{flex:none;width:58px;text-align:center;font-size:15px;line-height:26px;border-radius:13px;color:#0d6f6b;background:#e3f8f6}
+.kind.音乐{color:#f2fbfa;background:#1a8f92}
+.kind.文字{color:#5b6f6f;background:#eef3f3}
+.body{min-width:0;flex:1}
+.title{font-size:24px;line-height:1.45;color:#252525;font-weight:500;overflow:hidden;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.meta{margin-top:3px;font:14px Code,Channel,"Microsoft YaHei",sans-serif;color:#8b9d9d}
+.arrow{flex:none;color:#b9cbca;font:26px Code}
+.hint{padding:14px 30px 26px;font-size:19px;color:#65807f;line-height:1.6}
+.hint b{color:#128f8b;font-weight:500}
+footer{margin:22px 7px 0;gap:12px;color:#708686;font:15px Code;letter-spacing:1px;display:flex;align-items:center}
+footer span{height:1px;flex:1;background:#bacbca}
+footer i{background:repeating-linear-gradient(115deg,#91aaa9 0 3px,transparent 3px 7px);width:50px;height:12px}
+</style></head>
+<body><main><div class="signal"></div>
+<header>
+<svg width="54" height="54" viewBox="0 0 54 54" fill="#09464a"><path fill-rule="evenodd" d="M24 3a19 19 0 1 1-12 34l-8 2 4-10A19 19 0 0 1 24 3Zm0 9a10 10 0 1 0 .1 20 10 10 0 0 0-.1-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/><circle cx="46" cy="6" r="5" fill="#fff"/><path d="M6 49h29l10-9H34L6 45z"/></svg>
+<div><strong>罗德岛动态频道</strong><small>Rhodes Island Communication Channel</small></div>
+<b>Index.</b>
+</header>
+<article class="board">
+<div class="board-head"><strong>最新动态</strong><small>LATEST {{ items|length }}</small></div>
+<ol>
+{% for item in items %}
+<li>
+<span class="no">{{ "%02d"|format(item.index) }}</span>
+<span class="kind {{ item.kind }}">{{ item.kind }}</span>
+<div class="body"><div class="title">{{ item.title }}</div><div class="meta">{{ item.author }}</div></div>
+<span class="arrow">›</span>
+</li>
+{% endfor %}
+</ol>
+<div class="hint">发送「<b>动态 历史 编号</b>」查看对应动态；这里只列出最近 {{ items|length }} 条。</div>
+</article>
+<footer>RHODES ISLAND<span></span><i></i>RICC</footer>
+</main></body></html>

@@ -13,6 +13,7 @@ from PIL import Image
 from jinja2 import Template, StrictUndefined
 
 from .content import Post
+from .history import HistoryItem
 from ..compact import open_html_page
 from ..config import CACHE_DIR, TEMPLATES_DIR, config
 
@@ -98,14 +99,14 @@ def build_html(post: Post, images: dict[str, str]) -> str:
     )
 
 
-async def screenshot(html: str) -> bytes:
+async def screenshot(html: str, width: int = 720) -> bytes:
     async with open_html_page(
         html,
         template_path=TEMPLATES_DIR.resolve().as_uri(),
         wait_until="load",
         base_url=TEMPLATES_DIR.resolve().as_uri(),
         device_scale_factor=1.5,
-        viewport={"width": 720, "height": 1},
+        viewport={"width": width, "height": 1},
     ) as page:
         await page.evaluate("""async () => {
             await document.fonts.ready;
@@ -130,3 +131,16 @@ async def render(post: Post) -> bytes:
         raise ValueError("卡片过大")
     await asyncio.to_thread(atomic_write, path, result)
     return result
+
+
+def build_history_html(items: list[HistoryItem]) -> str:
+    template = Template(
+        (TEMPLATES_DIR / "ricc_history.html.jinja2").read_text(encoding="utf8"),
+        autoescape=True,
+        undefined=StrictUndefined,
+    )
+    return template.render(items=items)
+
+
+async def render_history(items: list[HistoryItem]) -> bytes:
+    return await screenshot(build_history_html(items), width=760)

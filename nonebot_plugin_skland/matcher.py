@@ -37,6 +37,21 @@ async def ricc_admin(bot: Bot, event: Event) -> bool:
 ricc_manage = on_command("动态管理", rule=ricc_admin, priority=5, block=True)
 
 
+async def ricc_history_access(bot: Bot, event: Event) -> bool:
+    """Read-only history is limited to configured channel groups (and admin DM)."""
+    from .config import config
+
+    if not config.ricc_enabled or bot.adapter.get_name() != "OneBot V11" or bot.self_id != config.ricc_bot_id:
+        return False
+    group_id = getattr(event, "group_id", None)
+    if group_id is not None:
+        return str(group_id) in {*config.ricc_groups, config.ricc_test_group}
+    return getattr(event, "message_type", None) == "private" and event.get_user_id() == config.ricc_admin_id
+
+
+ricc_history = on_command("动态", rule=ricc_history_access, priority=5, block=True)
+
+
 def _role_option() -> Option:
     return Option(
         "-r|--role",
